@@ -5,20 +5,14 @@ import {
   Button, 
   Avatar, 
   IconButton, 
-  Tooltip,
-  Paper,
-  Divider
+  Tooltip
 } from "@mui/material";
 import { 
   ArrowBack as ArrowBackIcon, 
   StarBorder as StarIcon,
-  DeleteOutline as DeleteIcon,
-  Reply as ReplyIcon,
-  MoreVert as MoreVertIcon,
+
   ExpandMore as ExpandMoreIcon,
-  Print as PrintIcon,
-  OpenInNew as OpenInNewIcon,
-  Bolt as BoltIcon // For the yellow box icon
+  
 } from "@mui/icons-material";
 
 export default function Email() {

@@ -14,8 +14,7 @@ import {
   ListItemIcon,
   ListItemText,
   Paper,
-  ClickAwayListener,
-  Divider
+  ClickAwayListener
 } from "@mui/material";
 
 // MUI Icons

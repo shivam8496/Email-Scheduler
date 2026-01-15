@@ -17,7 +17,6 @@ import {
   Chip,
   Alert,
   IconButton,
-  Divider,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -31,7 +30,6 @@ import {
 import {
   CloudUpload as UploadIcon,
   Send as SendIcon,
-  AccessTime as TimeIcon,
   Speed as SpeedIcon,
   Timer as DelayIcon,
   AddCircle as AddIcon,
@@ -153,7 +151,7 @@ export default function Compose() {
           {/* Recipient Section (Simplified for brevity, logic same as before) */}
           <Box sx={{ p: 3, bgcolor: '#f9fafb', borderRadius: 2, border: '1px solid #e5e7eb' }}>
             <Grid container spacing={2}>
-               <Grid item xs={12} md={8}>
+               <Grid size={{ xs: 12, md: 4 }}>
                   <TextField 
                     label="Add Recipient" fullWidth size="small" value={manualEmail} 
                     onChange={(e) => setManualEmail(e.target.value)} 
@@ -161,7 +159,7 @@ export default function Compose() {
                     InputProps={{ endAdornment: (<InputAdornment position="end"><IconButton onClick={handleAddManualEmail}><AddIcon/></IconButton></InputAdornment>) }}
                   />
                </Grid>
-               <Grid item xs={12} md={4}>
+               <Grid size={{ xs: 12, md: 4 }}>
                   <Button component="label" variant="outlined" fullWidth startIcon={<UploadIcon />}>
                     Upload CSV <input type="file" hidden accept=".csv,.txt" onChange={(e) => e.target.files && handleCSV(e.target.files[0])} />
                   </Button>
@@ -178,7 +176,7 @@ export default function Compose() {
           <Grid container spacing={3}>
             
             {/* 1. START TIME (Triggers Popup) */}
-            <Grid item xs={12} md={4}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <div onClick={() => setIsScheduleOpen(true)}>
                 <TextField
                   label="Start Time"
@@ -196,12 +194,12 @@ export default function Compose() {
             </Grid>
 
             {/* 2. Delay */}
-            <Grid item xs={12} md={4}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <TextField label="Delay (min)" type="number" fullWidth value={delay} onChange={(e) => setDelay(Number(e.target.value))} InputProps={{ startAdornment: (<InputAdornment position="start"><DelayIcon fontSize="small" /></InputAdornment>) }} />
             </Grid>
 
             {/* 3. Hourly Limit */}
-            <Grid item xs={12} md={4}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <TextField label="Limit (/hr)" type="number" fullWidth value={hourlyLimit} onChange={(e) => setHourlyLimit(Number(e.target.value))} InputProps={{ startAdornment: (<InputAdornment position="start"><SpeedIcon fontSize="small" /></InputAdornment>) }} />
             </Grid>
           </Grid>
