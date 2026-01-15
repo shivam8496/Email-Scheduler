@@ -57,12 +57,12 @@ export default function Email() {
 
       <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', mb: 4, px: 1 }}>
         <Box sx={{ display: 'flex', gap: 2 }}>
-          {/* Avatar */}
+          
           <Avatar sx={{ bgcolor: '#16a34a', width: 40, height: 40, fontSize: '1.2rem' }}>
             {email.senderEmail ? email.senderEmail[0].toUpperCase() : "A"}
           </Avatar>
 
-          {/* Name & Details */}
+          
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1f2937' }}>
@@ -80,7 +80,7 @@ export default function Email() {
           </Box>
         </Box>
 
-        {/* Date & Action */}
+        
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Typography variant="caption" sx={{ color: '#6b7280', fontSize: '0.85rem' }}>
             {dateStr}, {timeStr}
@@ -108,7 +108,7 @@ export default function Email() {
   );
 }
 
-// --- SUB-COMPONENTS ---
+
 
 // function StackDirectionIcons() {
 //   return (

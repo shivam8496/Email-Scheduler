@@ -117,9 +117,7 @@ export default function Scheduled() {
         )}
       </Paper>
 
-      {/* ==================================== */}
-      {/* 🔹 EMAIL DETAIL POPUP (DIALOG)     */}
-      {/* ==================================== */}
+    
       <Dialog 
         open={!!selectedEmail} 
         onClose={() => setSelectedEmail(null)}

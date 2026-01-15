@@ -26,7 +26,6 @@ import {
   ListItemText
 } from "@mui/material";
 
-// MUI Icons
 import {
   CloudUpload as UploadIcon,
   Send as SendIcon,
