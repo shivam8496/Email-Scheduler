@@ -7,7 +7,7 @@ export default function Dashboard() {
     <div className="flex h-screen">
       <Sidebar />
       <div className="flex-1">
-        <Header />
+        {/* <Header /> */}
         <Outlet />
       </div>
     </div>

@@ -1,6 +1,24 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom"; // 🔹 Import useNavigate
 import { getSentEmails } from "../api/email.api";
 import { useAuth } from "../auth/AuthContext";
+
+// MUI Imports
+import { 
+  Box, 
+  Paper, 
+  Typography, 
+  Chip, 
+  IconButton, 
+  CircularProgress,
+  Divider,
+  Tooltip
+} from "@mui/material";
+
+// MUI Icons
+import { 
+  StarBorder as StarIcon 
+} from "@mui/icons-material";
 
 type SentEmail = {
   id: string;
@@ -13,89 +31,121 @@ type SentEmail = {
 export default function Sent() {
   const [emails, setEmails] = useState<SentEmail[]>([]);
   const [loading, setLoading] = useState(true);
+  
+  const navigate = useNavigate(); // 🔹 Initialize navigation
   const { user } = useAuth();
+
   useEffect(() => {
-    if(!user?.email){
-      console.log("dsvjbijnviuhvius siuvdn iuv isudvniun ")
-       return} ;
+    if (!user?.email) return;
 
-  getSentEmails({ senderEmail: user.email })
-    .then(setEmails)
-    .finally(() => setLoading(false));
-}, []);
-
+    getSentEmails({ senderEmail: user.email })
+      .then((data) => {
+        setEmails(data);
+        localStorage.setItem("sent_count", data.length.toString());
+        window.dispatchEvent(new Event("storage"));
+      })
+      .finally(() => setLoading(false));
+  }, [user?.email]);
 
   if (loading) {
     return (
-      <div className="p-6 text-gray-500">Loading sent emails...</div>
-    );
-  }
-
-  if (!emails.length) {
-    return (
-      <div className="p-6 text-gray-500">
-        No sent emails yet.
-      </div>
+      <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
+        <CircularProgress />
+      </Box>
     );
   }
 
   return (
-    <div className="p-6">
-      <h2 className="text-lg font-semibold mb-4">Sent Emails</h2>
-
-      <div className="overflow-x-auto bg-white border rounded-lg">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="px-4 py-3 text-left font-medium">
-                Email
-              </th>
-              <th className="px-4 py-3 text-left font-medium">
-                Subject
-              </th>
-              <th className="px-4 py-3 text-left font-medium">
-                Sent Time
-              </th>
-              <th className="px-4 py-3 text-left font-medium">
-                Status
-              </th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {emails.map((email) => (
-              <tr
-                key={email.id}
-                className="border-b last:border-none hover:bg-gray-50"
-              >
-                <td className="px-4 py-3">
-                  {email.recipientEmail}
-                </td>
-
-                <td className="px-4 py-3">
-                  {email.subject}
-                </td>
-
-                <td className="px-4 py-3 text-gray-500">
-                  {new Date(email.sentAt).toLocaleString()}
-                </td>
-
-                <td className="px-4 py-3">
-                  <span
-                    className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      email.status === "sent"
-                        ? "bg-green-100 text-green-700"
-                        : "bg-red-100 text-red-700"
-                    }`}
+    <Box sx={{ p: 4, maxWidth: '1200px', margin: '0 auto' }}>
+      
+      <Paper elevation={0} sx={{ bgcolor: 'white', borderRadius: 2 }}>
+        
+        {emails.length === 0 ? (
+          <Box sx={{ p: 4, textAlign: 'center' }}>
+            <Typography color="text.secondary">No sent emails yet.</Typography>
+          </Box>
+        ) : (
+          <Box>
+            {emails.map((email, index) => (
+              <Box key={email.id}>
+                
+                {/* === EMAIL ROW === */}
+                <Box 
+                  // 🔹 CLICK HANDLER: Navigate to Email Detail Page
+                  onClick={() => navigate(`/dashboard/email/${email.id}`, { state: { email: email } })}
+                  sx={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    py: 2, 
+                    px: 3, 
+                    cursor: 'pointer',
+                    transition: 'background-color 0.2s',
+                    '&:hover': { bgcolor: '#f9fafb' } 
+                  }}
+                >
+                  
+                  {/* 1. Recipient */}
+                  <Typography 
+                    variant="body2" 
+                    sx={{ 
+                      fontWeight: 600, 
+                      width: '200px', 
+                      flexShrink: 0, 
+                      color: '#1f2937' 
+                    }}
                   >
-                    {email.status}
-                  </span>
-                </td>
-              </tr>
+                    To: {email.recipientEmail.split('@')[0]}
+                  </Typography>
+
+                  {/* 2. Content Area */}
+                  <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', gap: 2, overflow: 'hidden' }}>
+                    
+                    {/* Badge */}
+                    <Chip 
+                      label="Sent"
+                      size="small"
+                      sx={{ 
+                        bgcolor: '#f3f4f6', 
+                        color: '#374151',   
+                        fontWeight: 600,
+                        fontSize: '0.75rem',
+                        height: '24px',
+                        borderRadius: '999px',
+                        '& .MuiChip-label': { px: 1.5 }
+                      }}
+                    />
+
+                    {/* Subject & Preview */}
+                    <Box sx={{ display: 'flex', alignItems: 'center', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, color: '#111827' }}>
+                        {email.subject}
+                      </Typography>
+                      
+                      <Typography variant="body2" sx={{ color: '#9ca3af', ml: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                         - Sent on {new Date(email.sentAt).toLocaleDateString()} at {new Date(email.sentAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  {/* 3. Star Icon (Stop Propagation prevents row click) */}
+                  <Tooltip title="Star this email">
+                    <IconButton 
+                      size="small" 
+                      onClick={(e) => e.stopPropagation()} // Prevent opening email when clicking star
+                      sx={{ color: '#d1d5db', ml: 2, '&:hover': { color: '#facc15' } }}
+                    >
+                      <StarIcon />
+                    </IconButton>
+                  </Tooltip>
+
+                </Box>
+                
+                {index < emails.length - 1 && <Divider />}
+              </Box>
             ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+          </Box>
+        )}
+      </Paper>
+    </Box>
   );
 }

@@ -5,7 +5,7 @@ import Scheduled from "./pages/Scheduled";
 import Sent from "./pages/Sent";
 import Compose from "./pages/Compose";
 import { useAuth } from "./auth/AuthContext";
-
+import Email from "./pages/Email";
 export default function App() {
   const { user } = useAuth();
   const isAuthenticated = !!user;
@@ -39,6 +39,7 @@ export default function App() {
         <Route path="scheduled" element={<Scheduled />} />
         <Route path="sent" element={<Sent />} />
         <Route path="compose" element={<Compose />} />
+        <Route path="email/:id" element={<Email />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
